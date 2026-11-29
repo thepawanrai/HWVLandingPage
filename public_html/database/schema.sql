@@ -1,0 +1,77 @@
+-- Health Wealth Vaastu - MySQL Database Schema
+-- Compatible with Hostinger Shared Hosting (MySQL 8.0 / MariaDB 10.6+)
+
+CREATE TABLE IF NOT EXISTS `bookings` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `booking_code` VARCHAR(32) NOT NULL,
+  `access_token` VARCHAR(64) NOT NULL,
+  `full_name` VARCHAR(120) NOT NULL,
+  `mobile` VARCHAR(20) NOT NULL,
+  `whatsapp` VARCHAR(20) DEFAULT NULL,
+  `city` VARCHAR(100) NOT NULL,
+  `property_type` VARCHAR(80) NOT NULL,
+  `main_concern` VARCHAR(120) NOT NULL,
+  `concern_notes` TEXT DEFAULT NULL,
+  `consultation_mode` VARCHAR(60) NOT NULL DEFAULT 'Online',
+  `preferred_schedule` VARCHAR(120) DEFAULT NULL,
+  `contact_consent` TINYINT(1) NOT NULL DEFAULT 1,
+  `marketing_consent` TINYINT(1) NOT NULL DEFAULT 0,
+  `amount_inr` INT UNSIGNED NOT NULL DEFAULT 499,
+  `currency` VARCHAR(10) NOT NULL DEFAULT 'INR',
+  `payment_status` ENUM('pending', 'initiated', 'paid', 'failed') NOT NULL DEFAULT 'pending',
+  `razorpay_order_id` VARCHAR(80) DEFAULT NULL,
+  `razorpay_payment_id` VARCHAR(80) DEFAULT NULL,
+  `razorpay_signature` VARCHAR(160) DEFAULT NULL,
+  `lead_source` VARCHAR(100) DEFAULT 'Direct',
+  `utm_source` VARCHAR(120) DEFAULT NULL,
+  `utm_medium` VARCHAR(120) DEFAULT NULL,
+  `utm_campaign` VARCHAR(150) DEFAULT NULL,
+  `utm_content` VARCHAR(150) DEFAULT NULL,
+  `utm_term` VARCHAR(150) DEFAULT NULL,
+  `fbclid` VARCHAR(255) DEFAULT NULL,
+  `pixel_purchase_fired` TINYINT(1) NOT NULL DEFAULT 0,
+  `capi_purchase_sent` TINYINT(1) NOT NULL DEFAULT 0,
+  `followup_status` ENUM('new', 'contacted', 'scheduled', 'completed') NOT NULL DEFAULT 'new',
+  `admin_notes` TEXT DEFAULT NULL,
+  `paid_at` DATETIME DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_booking_code` (`booking_code`),
+  KEY `idx_payment_status` (`payment_status`),
+  KEY `idx_razorpay_order` (`razorpay_order_id`),
+  KEY `idx_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `payment_logs` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `booking_id` INT UNSIGNED NOT NULL,
+  `event_type` VARCHAR(50) NOT NULL,
+  `gateway_order_id` VARCHAR(80) DEFAULT NULL,
+  `gateway_payment_id` VARCHAR(80) DEFAULT NULL,
+  `status` VARCHAR(40) NOT NULL,
+  `message` VARCHAR(255) DEFAULT NULL,
+  `raw_payload` TEXT DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_booking_id` (`booking_id`),
+  CONSTRAINT `fk_payment_logs_booking` FOREIGN KEY (`booking_id`) REFERENCES `bookings` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `testimonials` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `client_name` VARCHAR(120) NOT NULL,
+  `city` VARCHAR(80) NOT NULL,
+  `category` VARCHAR(80) NOT NULL,
+  `format_type` ENUM('written', 'video') NOT NULL DEFAULT 'written',
+  `rating` TINYINT UNSIGNED DEFAULT NULL,
+  `avatar_url` VARCHAR(255) DEFAULT NULL,
+  `quote_text` TEXT DEFAULT NULL,
+  `video_url` VARCHAR(255) DEFAULT NULL,
+  `is_verified` TINYINT(1) NOT NULL DEFAULT 0,
+  `is_published` TINYINT(1) NOT NULL DEFAULT 0,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_published` (`is_published`, `sort_order`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

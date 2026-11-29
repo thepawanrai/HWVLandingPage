@@ -1,0 +1,26 @@
+# Health Wealth Vaastu - Hostinger Apache Security & Routing Rules
+
+Options -Indexes
+
+# Block direct access to sensitive config, includes, SQL, and documentation files
+<FilesMatch "\.(sql|log|md|ini|env)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS in production (uncomment if SSL proxy requires explicit rule)
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Block direct HTTP access to /includes and /database directories
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^database/ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>

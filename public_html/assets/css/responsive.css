@@ -1,0 +1,402 @@
+/* ==========================================================================
+   Health Wealth Vaastu - Responsive Breakpoints (320px Mobile to 1440px+)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-vsl-grid,
+  .consultation-trio,
+  .consultant-grid,
+  .pyramid-grid,
+  .audience-layout,
+  .locations-grid,
+  .booking-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .services-grid,
+  .why-grid,
+  .accolades-grid,
+  .india-reach-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-grid-6,
+  .testimonials-grid,
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonial-carousel {
+    --carousel-cols: 2;
+  }
+
+  .trust-badges-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .header-inner {
+    height: 64px;
+    gap: 10px;
+  }
+
+  .header-nav,
+  .header-cta-desktop {
+    display: none;
+  }
+
+  .header-cta-mobile {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+
+  .header-cta-mobile.btn-sm {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  .brand-wordmark {
+    font-size: 0.98rem;
+  }
+
+  .brand-logo-img {
+    height: auto;
+    max-height: 34px;
+    max-width: 170px;
+  }
+
+  /* Prevent button text from overflowing 320px-390px viewports */
+  .btn {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    padding: 13px 18px;
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  .btn-sm {
+    padding: 9px 14px;
+    font-size: 0.82rem;
+  }
+
+  .hero-section {
+    padding-block: 26px 40px;
+  }
+
+  .hero-vsl-intro {
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.65rem, 6.2vw, 2.2rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-vsl-grid {
+    gap: 22px;
+  }
+
+  .hero-vsl-bar {
+    flex-wrap: wrap;
+    padding: 9px 14px;
+    font-size: 0.76rem;
+  }
+
+  .hero-offer-box {
+    padding: 15px 16px;
+  }
+
+  .hero-offer-price {
+    font-size: 1.6rem;
+  }
+
+  .hero-vsl-form-card {
+    padding: 20px 16px;
+  }
+
+  .section {
+    padding-block: 48px;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-closing-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .services-grid,
+  .concerns-grid,
+  .why-grid,
+  .expertise-grid,
+  .process-grid-6,
+  .india-reach-grid,
+  .accolades-grid,
+  .city-list,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .concerns-grid {
+    gap: 0;
+  }
+
+  .concern-item {
+    padding: 18px 16px;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+  }
+
+  .trust-badges-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .trust-strip-section {
+    padding-block: 24px;
+  }
+
+  .trust-badge-item {
+    padding: 11px 12px;
+  }
+
+  .consultant-grid {
+    gap: 24px;
+  }
+
+  .consultant-photo-frame {
+    max-width: 400px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .trio-card,
+  .pyramid-grid,
+  .booking-form-card,
+  .status-card,
+  .policy-card {
+    padding: 22px 18px;
+  }
+
+  .pyramid-grid {
+    gap: 24px;
+  }
+
+  .audience-media {
+    min-height: 210px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .audience-row {
+    padding: 16px;
+    grid-template-columns: 32px 1fr;
+    gap: 10px;
+  }
+
+  .rating-summary-bar {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    max-width: 100%;
+  }
+
+  .testimonial-carousel {
+    --carousel-cols: 1;
+    --carousel-gap: 16px;
+  }
+
+  .testimonials-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .testimonial-filters {
+    gap: 6px;
+  }
+
+  .testimonial-filter-btn {
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+
+  .carousel-controls-bar {
+    align-self: flex-end;
+  }
+
+  .testimonial-card {
+    padding: 20px 18px;
+  }
+
+  .testimonial-card-top {
+    flex-wrap: wrap;
+  }
+
+  .testimonial-author {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .rajasthan-map-card {
+    padding: 16px;
+  }
+
+  .faq-trigger {
+    padding: 16px 0;
+    font-size: 0.96rem;
+    gap: 12px;
+  }
+
+  .booking-section {
+    padding-block: 48px 56px;
+  }
+
+  .booking-form-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .booking-form-price {
+    white-space: normal;
+    font-size: 1.08rem;
+  }
+
+  .form-control {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .booking-modal-backdrop {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .booking-modal-dialog {
+    padding: 20px 16px;
+    max-height: 92vh;
+  }
+
+  .site-footer {
+    padding-block: 44px 96px;
+  }
+
+  .footer-legal-strip {
+    margin-top: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .footer-legal-links {
+    gap: 10px 18px;
+  }
+
+  .mobile-sticky-cta {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background-color: #FFFFFF;
+    border-top: 1px solid var(--border-hairline);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 16px rgba(17, 25, 23, 0.08);
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .mobile-sticky-cta.is-hidden {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobile-sticky-cta .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+  }
+
+  .social-proof-toast {
+    left: 12px;
+    right: 74px;
+    width: auto;
+    bottom: 76px;
+    padding: 10px 12px;
+  }
+
+  .whatsapp-float-btn {
+    right: 12px;
+    bottom: 76px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .whatsapp-float-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    padding-inline: 14px;
+  }
+
+  .brand-logo-img {
+    max-width: 148px;
+  }
+
+  .brand-wordmark {
+    font-size: 0.9rem;
+  }
+
+  .header-cta-mobile.btn-sm {
+    padding: 7px 10px;
+    font-size: 0.74rem;
+  }
+
+  .trust-badges-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-proof-toast {
+    right: 68px;
+    padding: 9px 10px;
+    gap: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
